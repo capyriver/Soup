@@ -2496,6 +2496,10 @@ For those two families, pre-encode in the upstream environment and train the
 resulting codec-token chat with `data.format: chatml`. Sesame CSM uses the native
 multimodal path below, rather than this codec-string adapter.
 
+The measured Spark resolver and isolated encoder-smoke evidence, including exact
+versions, commands and limits, is recorded in the
+[TTS codec compatibility record](tts-codec-compatibility.md).
+
 Three ready-made codec-string recipes ship: `orpheus-tts-sft`, `llasa-tts`,
 `oute-tts` — copy with `soup recipes use <name>`. Cross-validators
 reject the `mlx` backend, `modality != audio_out`, and emotion tags outside the
