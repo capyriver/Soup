@@ -48,6 +48,12 @@
   </a>
 </p>
 
+
+<p align="center"><img src="assets/guide/capy-rocket.svg" alt="" width="34" /> <b>First run with Soup · CapyRiver fork</b></p>
+
+<p align="center"><a href="docs/CAPYRIVER-GUIDE.md#en">English</a> · <a href="docs/CAPYRIVER-GUIDE.md#zh">简体中文</a> · <a href="docs/CAPYRIVER-GUIDE.md#ru">Русский</a> · <a href="docs/CAPYRIVER-GUIDE.md#kk">Қазақша</a></p>
+
+
 ---
 
 Soup turns the pain of LLM fine-tuning into a simple workflow. One config, one command, done.
