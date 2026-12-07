@@ -1,4 +1,4 @@
-<!-- synced-from: README.md sha256:aa2170df59636760e0235b87cddf967a14e932605ed3abb16480115d99db6e40 -->
+<!-- synced-from: README.md sha256:a1aa34f943a5eaa839d4dc720af2e90fbd58f9e68fa8dcfaba5f8e9e3cb46bec -->
 <p align="center">🌍 <a href="README.md">English</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a> | <strong>日本語</strong> | <a href="README.zh.md">中文</a></p>
 
 <p align="center">
@@ -48,6 +48,9 @@
     <img src="https://trendshift.io/api/badge/repositories/98395" alt="MakazhanAlpamys/Soup | Trendshift" width="250" height="55">
   </a>
 </p>
+
+<p align="center"><img src="assets/guide/capy-rocket.svg" alt="" width="34" /> <b>Soup の初回実行 · CapyRiver フォーク</b></p>
+<p align="center"><a href="docs/CAPYRIVER-GUIDE.md#en">English</a> · <a href="docs/CAPYRIVER-GUIDE.md#zh">简体中文</a> · <a href="docs/CAPYRIVER-GUIDE.md#ru">Русский</a> · <a href="docs/CAPYRIVER-GUIDE.md#kk">Қазақша</a></p>
 
 ---
 

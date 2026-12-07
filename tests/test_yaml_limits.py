@@ -332,7 +332,6 @@ def _allowance(text: str) -> int:
         "a: &a {x: 1, y: 2}\nb:\n  <<: *a\n  y: 3\n",
         "a: &a {x: 1}\nb: &b {x: 2, y: 2}\nc:\n  <<: [*a, *b]\n  z: 3\n",
         "a: &a {x: 1}\nb: &b {<<: *a, y: 2}\nc: {<<: *b, z: 3}\n",
-        "c:\n  <<: {x: 1}\n  <<: {x: 2, y: 2}\n",
         "c: {<<: {<<: {<<: {x: 1}, y: 2}, z: 3}}\n",
         "a: &a {}\nb: {<<: *a}\nc: {<<: []}\n",
         "c: {=: plain}\n",
@@ -348,6 +347,26 @@ def _allowance(text: str) -> int:
 )
 def test_merge_keys_load_as_safe_load_loads_them(text):
     assert load_yaml_limited(text, "doc", max_bytes=4096) == yaml.safe_load(text)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("c:\n  <<: {x: 1}\n  <<: {x: 2, y: 2}\n", {"c": {"x": 2, "y": 2}}),
+        (
+            "c:\n  <<: {theme: default}\n  <<: {theme: dark, size: large}\n",
+            {"c": {"theme": "dark", "size": "large"}},
+        ),
+        (
+            "c: {<<: [{theme: default}, {theme: dark, size: large}]}\n",
+            {"c": {"theme": "default", "size": "large"}},
+        ),
+    ],
+)
+def test_merge_key_precedence_is_independent_of_string_interning(text, expected):
+    # PyYAML 6.0.4 can return different precedence for short and long keys (issue #1013).
+    # Verify Soup's stable semantics rather than importing a dependency-specific result.
+    assert load_yaml_limited(text, "doc", max_bytes=4096) == expected
 
 
 @pytest.mark.parametrize(

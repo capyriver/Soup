@@ -1,9 +1,9 @@
 """Size, nesting and expansion limits for documents loaded from YAML.
 
 Every YAML document Soup reads goes through :func:`load_yaml_limited` or
-:func:`load_yaml_file_limited`. Both build the document exactly as
-``yaml.safe_load`` does and raise :class:`YamlLimitError`, naming the document
-and the limit, when it crosses one of three:
+:func:`load_yaml_file_limited`. Both use PyYAML's safe constructors with stable
+merge-key order, and raise :class:`YamlLimitError`, naming the document and the
+limit, when it crosses one of three:
 
 * **size** -- the source is at most ``max_bytes`` long, and a file is never
   read further than one byte past that;
@@ -255,7 +255,12 @@ class _LimitedLoader(yaml.SafeLoader):
         return source.value
 
     def flatten_mapping(self, node: yaml.MappingNode) -> None:
-        """As ``SafeConstructor.flatten_mapping``, step for step, with the copies counted."""
+        """Flatten merges in historical SafeLoader order, charging every copy.
+
+        Explicit keys override merged keys. Within one merge sequence earlier
+        mappings win; separate merge entries are applied in document order.
+        This does not depend on string interning (PyYAML issue #1013).
+        """
         self._merge_depth += 1
         if self._merge_depth > MAX_YAML_NESTING:
             raise _MergeChainError
@@ -323,7 +328,7 @@ for _name in ("bool", "int", "float", "timestamp"):
 
 
 def _parse(source: str | bytes, what: str, *, source_bytes: int) -> object:
-    """Build the single document in ``source`` as ``yaml.safe_load`` would."""
+    """Build the single document using safe YAML constructors and bounded merges."""
     limit = source_bytes + ALIAS_EXPANSION_SLACK
     # A SafeLoader subclass: the same tags and constructors as safe_load.
     loader = _LimitedLoader(source, node_budget=limit)
@@ -351,7 +356,7 @@ def _size_error(what: str, max_bytes: int) -> YamlLimitError:
 def load_yaml_limited(source: str | bytes, what: str, *, max_bytes: int) -> object:
     """Load one YAML document from text, within the limits.
 
-    Returns what ``yaml.safe_load(source)`` returns. Raises
+    Uses the safe YAML constructors and stable merge-key precedence. Raises
     :class:`YamlLimitError` -- a ``ValueError`` whose message starts with
     ``what`` -- when the text is longer than ``max_bytes`` (UTF-8), nests
     collections more than :data:`MAX_YAML_NESTING` levels, or expands past the
@@ -394,8 +399,7 @@ def load_yaml_file_limited(
 
     The file is read with :func:`read_text_limited`, so ``max_bytes`` counts
     the bytes on disk and a larger file is refused without being held in
-    memory. The result is what ``yaml.safe_load`` returns for the file's
-    text: YAML treats CRLF, CR and LF line ends alike and skips a leading
+    memory. YAML treats CRLF, CR and LF line ends alike and skips a leading
     byte order mark. Raises as :func:`load_yaml_limited` does; ``OSError``
     and ``UnicodeDecodeError`` are passed on unchanged.
     """
