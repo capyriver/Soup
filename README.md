@@ -49,6 +49,10 @@
 </p>
 
 
+<p align="center">
+  <img src="assets/capyriver-fork-banner.svg" width="100%" alt="Soup – CapyRiver fork and quick-start guides" />
+</p>
+
 <p align="center"><img src="assets/guide/capy-rocket.svg" alt="" width="34" /> <b>First run with Soup · CapyRiver fork</b></p>
 
 <p align="center"><a href="docs/CAPYRIVER-GUIDE.md#en">English</a> · <a href="docs/CAPYRIVER-GUIDE.md#zh">简体中文</a> · <a href="docs/CAPYRIVER-GUIDE.md#ru">Русский</a> · <a href="docs/CAPYRIVER-GUIDE.md#kk">Қазақша</a></p>
